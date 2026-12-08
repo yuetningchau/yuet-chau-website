@@ -9,11 +9,31 @@
 }
 
 .intro {
-  grid-template-columns: 265px minmax(0, 1fr);
+  display: grid;
+  grid-template-columns: clamp(210px, 25vw, 280px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 20px 32px;
 }
 
 .intro-photo {
-  width: 265px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.intro-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.intro-text h1 {
+  line-height: 1.15;
+  text-box: trim-start cap alphabetic;
+}
+
+.intro .icon-links {
+  margin-top: auto;
 }
 
 .intro-email {
@@ -24,6 +44,7 @@
 
 .intro-email a {
   font-weight: 400;
+  overflow-wrap: anywhere;
 }
 
 .former-title {
@@ -31,6 +52,19 @@
   color: var(--muted);
   font-size: 0.8rem;
   line-height: 1.45;
+}
+
+.paper a.title {
+  color: var(--primary);
+}
+
+.draft-date {
+  white-space: nowrap;
+}
+
+.paper .paper-status {
+  color: #000;
+  font-size: 0.93rem;
 }
 
 .paper .meta a::after {
@@ -52,17 +86,40 @@
   margin-top: 0;
 }
 
-.paper-disclosures > details > summary {
+.paper-disclosures > details > summary,
+.paper-disclosures > .pdf-link {
   position: absolute;
   top: 0;
 }
 
-.paper-disclosures > details:first-child > summary {
+.paper-disclosures > .pdf-link {
   left: 0;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pdf-link::before {
+  content: "▸ ";
+}
+
+.paper-disclosures > details > summary {
+  left: 3.2rem;
 }
 
 .paper-disclosures > details:last-child > summary {
-  left: 96px;
+  left: 8.2rem;
+}
+
+@media (max-width: 380px) {
+  .paper-disclosures {
+    padding-top: 52px;
+  }
+
+  .paper-disclosures > details:last-child > summary {
+    top: 24px;
+    left: 0;
+  }
 }
 
 .paper-award {
@@ -150,8 +207,28 @@
 }
 
 @media (max-width: 620px) {
+  .intro {
+    grid-template-columns: clamp(80px, 23vw, 130px) minmax(0, 1fr);
+    gap: 0 16px;
+  }
+
+  .intro-text {
+    display: contents;
+  }
+
   .intro-photo {
-    width: 150px;
+    grid-row: 1 / 5;
+  }
+
+  .intro .icon-links {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .intro-bio {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin: 16px 0 0;
   }
 
   .nav-inner {
